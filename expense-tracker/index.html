@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Expense Tracker</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header class="app-header">
+            <h1>Expense Tracker</h1>
+            <div class="totals" aria-live="polite">
+                <div class="total-card">
+                    <p class="label">This Month</p>
+                    <p class="value">
+                        <span class="currency-symbol"></span>
+                        <span id="total-month">0.00</span>
+                    </p>
+                </div>
+                <div class="total-card">
+                    <p class="label">Today</p>
+                    <p class="value">
+                        <span class="currency-symbol"></span>
+                        <span id="total-today">0.00</span>
+                    </p>
+                </div>
+                <div class="total-card">
+                    <p class="label">All Time</p>
+                    <p class="value">
+                        <span class="currency-symbol"></span>
+                        <span id="total-all">0.00</span>
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="panel">
+                <h2 class="panel-title">Add expense</h2>
+                <form class="expense-form" id="expense-form" novalidate>
+                    <div class="field">
+                        <label for="title">Title</label>
+                        <input id="title" name="title" type="text" autocomplete="off" placeholder="e.g., Coffee" required />
+                        <small class="hint error-message" id="title-error"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="amount">Amount</label>
+                        <input id="amount" name="amount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" required />
+                        <small class="hint error-message" id="amount-error"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="category">Category</label>
+                        <select id="category" name="category" required>
+                            <option value="" disabled selected>Select category</option>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Health">Health</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="date">Date</label>
+                        <input id="date" name="date" type="date" required />
+                        <small class="hint error-message" id="date-error"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="notes">Notes <span class="muted">(optional)</span></label>
+                        <textarea id="notes" name="notes" rows="2" placeholder="Add a short note..."></textarea>
+                        <small class="hint error-message" id="notes-error"></small>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit" id="add-expense-btn">
+                        <span>Add expense</span>
+                        <span class="spinner" id="btn-spinner"></span>
+                    </button>
+                </form>
+
+                <div class="filters">
+                    <div class="field">
+                        <label for="filter-category">Filter by category</label>
+                        <select id="filter-category" name="filter-category">
+                            <option value="all">All</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="search">Search</label>
+                        <input id="search" name="search" type="search" placeholder="Search title or note" />
+                    </div>
+                    <div class="field">
+                        <label for="sort">Sort</label>
+                        <select id="sort" name="sort">
+                            <option value="date_desc">Date: Newest</option>
+                            <option value="date_asc">Date: Oldest</option>
+                            <option value="amount_desc">Amount: High to Low</option>
+                            <option value="amount_asc">Amount: Low to High</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2 class="panel-title">Transactions</h2>
+
+                <ul class="tx-list" id="tx-list" aria-live="polite">
+                    <!-- Example static items to demonstrate design; replace with JS-rendered items -->
+                    <li class="tx">
+                        <div class="tx-main">
+                            <p class="tx-title">Coffee</p>
+                            <p class="tx-meta">
+                                <span class="badge cat-food">Food</span>
+                                <span class="dot">•</span>
+                                <time datetime="2025-11-03">Nov 3, 2025</time>
+                            </p>
+                            <p class="tx-notes">Flat white near office</p>
+                        </div>
+                        <div class="tx-side">
+                            <p class="tx-amount">-<span class="currency-symbol"></span>180.00</p>
+                            <div class="tx-actions">
+                                <button class="btn-icon" aria-label="Edit Coffee">✏️</button>
+                                <button class="btn-icon" aria-label="Delete Coffee">🗑️</button>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="tx">
+                        <div class="tx-main">
+                            <p class="tx-title">Metro card</p>
+                            <p class="tx-meta">
+                                <span class="badge cat-transport">Transport</span>
+                                <span class="dot">•</span>
+                                <time datetime="2025-11-02">Nov 2, 2025</time>
+                            </p>
+                            <p class="tx-notes">Recharge</p>
+                        </div>
+                        <div class="tx-side">
+                            <p class="tx-amount">-<span class="currency-symbol"></span>600.00</p>
+                            <div class="tx-actions">
+                                <button class="btn-icon" aria-label="Edit Metro card">✏️</button>
+                                <button class="btn-icon" aria-label="Delete Metro card">🗑️</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Modal -->
+            <div class="modal" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-title" aria-describedby="edit-desc" hidden>
+                <div class="modal-backdrop" data-close></div>
+
+                <div class="modal-dialog" role="document">
+                    <header class="modal-header">
+                    <h2 id="edit-title">Edit expense</h2>
+                    <p id="edit-desc" class="muted">Update the fields and save your changes.</p>
+                    <button class="icon-btn" type="button" aria-label="Close" data-close>✕</button>
+                    </header>
+
+                    <form class="modal-body form" id="edit-form" novalidate>
+                        <div class="grid">
+                            <div class="field">
+                            <label for="edit-title-input">Title</label>
+                            <input id="edit-title-input" name="title" type="text" required />
+                            </div>
+
+                            <div class="field">
+                            <label for="edit-amount-input">Amount</label>
+                            <input id="edit-amount-input" name="amount" type="number" inputmode="decimal" step="0.01" min="0" required />
+                            </div>
+
+                            <div class="field">
+                            <label for="edit-category-input">Category</label>
+                            <select id="edit-category-input" name="category" required>
+                                <option value="" disabled selected>Select category</option>
+                                <option value="Food">Food</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Health">Health</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            </div>
+
+                            <div class="field">
+                            <label for="edit-date-input">Date</label>
+                            <input id="edit-date-input" name="date" type="date" required />
+                            </div>
+
+                            <div class="field" style="grid-column:1/-1">
+                            <label for="edit-notes-input">Notes</label>
+                            <textarea id="edit-notes-input" name="notes" rows="2" placeholder="Optional"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="modal-actions">
+                            <button class="btn" type="button" data-close>Cancel</button>
+                            <button class="btn btn-primary" type="submit">Save changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="app-footer">
+            <p>Tip: Keep visible labels and concise hints for accessible forms.</p>
+        </footer>
+    </body>
+     <script src="script.js"></script>
+</html>

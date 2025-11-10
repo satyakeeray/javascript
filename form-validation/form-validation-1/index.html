@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup Page</title>
+<link rel="stylesheet" href="style.css">
+</head>
+    <body>
+        <div class="container">
+
+            <!-- LEFT SECTION -->
+            <div class="left-panel">
+                <div class="left-content">
+                    <img src="https://png.pngtree.com/png-vector/20231019/ourmid/pngtree-user-profile-avatar-png-image_10211467.png" alt="User">
+                    <p>
+                        JavaScript Form Validation ensures that users enter correct and complete information before submitting a form. It provides instant feedback, prevents errors, and improves user experience by checking fields like email, phone number, password, and required checkboxes directly in the browser.
+                    </p>
+                    <p class="author">Design and Developed By: SATYAKEE RAY<br>Web Developer</p>
+                </div>
+            </div>
+
+            <!-- RIGHT SECTION -->
+            <div class="right-panel">
+
+                <div class="form-fields-section">
+                    <h2>Submit Your Request</h2>
+                    <form>
+                        <div class="field">
+                            <label>Company Name *</label>
+                            <input type="text" placeholder="Enter company name" id="company-name" class="text-field">
+                            <span class="error-message" id="company-name-error"></span>
+                        </div>
+                        <div class="field">
+                            <label>Email *</label>
+                            <input type="email" placeholder="Enter email" id="email" class="text-field">
+                            <span class="error-message" id="email-error"></span>
+                        </div>
+                        <div class="field">
+                            <label>Password *</label>
+                            <input type="password" placeholder="Enter password" id="password" class="text-field">
+                            <span class="error-message" id="password-error"></span>
+                        </div>
+                        <div class="field">
+                            <label>Phone Number *</label>
+                            <div class="phone-group">
+                                <div class="phone-group-sub-fields">
+                                    <select id="country-code" class="dropdown-field">
+                                        <option value="">Code</option>
+                                    </select>
+                                    <span class="error-message" id="country-code-error"></span>
+                                </div>
+                                <div class="phone-group-sub-fields">
+                                    <input type="text" placeholder="Phone number" id="phone-number" class="text-field">
+                                    <span class="error-message" id="phone-number-error"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="terms">
+                                <input type="checkbox" id="terms" value="1" class="checkbox">
+                                <span>I agree to the <a href="javascript:void(0);">Terms of Service</a> and <a href="javascript:void(0);">Privacy Policy</a>.</span>
+                            </div>
+                            <span class="error-message" id="terms-error"></span>
+                        </div>
+                        <button class="btn" id="sign-up-btn">SIGN UP FOR FREE</button>
+                    </form>
+                </div>
+              
+
+                <!-- <div class="display-data-section">
+                    Here is the result
+                </div> -->
+
+            </div>
+
+        </div>
+    </body>
+    <script src="script.js"></script>
+</html>
