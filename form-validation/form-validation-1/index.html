@@ -25,7 +25,7 @@
 
                 <div class="form-fields-section">
                     <h2>Submit Your Request</h2>
-                    <form>
+                    <form id="request-form">
                         <div class="field">
                             <label>Company Name *</label>
                             <input type="text" placeholder="Enter company name" id="company-name" class="text-field">
@@ -68,9 +68,15 @@
                 </div>
               
 
-                <!-- <div class="display-data-section">
-                    Here is the result
-                </div> -->
+                <div class="display-data-section">
+                    <h2>🎉 Thank you! Your data has been submitted.</h2>
+                    <div class="display-data" id="displayData">
+                        <p><strong>Company:</strong>&nbsp;&nbsp;<span class="data-view" id="view-company-name"></span></p>
+                        <p><strong>Email:</strong>&nbsp;&nbsp;<span class="data-view" id="view-email"></span></p>
+                        <p><strong>Phone:</strong>&nbsp;&nbsp;<span class="data-view" id="view-country-code"></span>&nbsp;&nbsp;<span class="data-view" id="view-phone-number"></span></p>
+                    </div>
+                    <button class="btn" id="backBtn">Back to Form</button>
+                </div>
 
             </div>
 

@@ -47,12 +47,12 @@ document.addEventListener( 'DOMContentLoaded', () => {
         { name: "United States", code: "+1" },
         { name: "United Kingdom", code: "+44" }
     ];
-    const select = document.getElementById("country-code");
-    const signUpBtn = document.querySelector('#sign-up-btn');
-    const textFields = document.querySelectorAll('.text-field');
-    const dropDowns = document.querySelectorAll('.dropdown-field');
-    const checkBoxs = document.querySelectorAll('.checkbox');
-
+    const select        = document.getElementById("country-code");
+    const signUpBtn     = document.querySelector('#sign-up-btn');
+    const textFields    = document.querySelectorAll('.text-field');
+    const dropDowns     = document.querySelectorAll('.dropdown-field');
+    const checkBoxs     = document.querySelectorAll('.checkbox');
+    const backBtn       = document.getElementById('backBtn');
     countryCodes.forEach(item => {
         const option = document.createElement("option");
         option.value = item.code;
@@ -71,7 +71,6 @@ document.addEventListener( 'DOMContentLoaded', () => {
     });
     checkBoxs.forEach( (el) => {
         el.addEventListener( 'change', function() {
-            console.log('checkbox cicked');
             removeMessage(el.id);
         });
     });
@@ -85,13 +84,19 @@ document.addEventListener( 'DOMContentLoaded', () => {
         let mainObj = [];
         fields.forEach( (el) => {
             let elementId = el.id;
-            let innerObj = {
-                [elementId] : document.querySelector(`#${elementId}`).value
+            if( elementId != 'password' ) {
+                let innerObj = {
+                    [elementId] : document.querySelector(`#${elementId}`).value
+                }
+                mainObj.push(innerObj);
             }
-            mainObj.push(innerObj);
         });
-        //displayData(mainObj);
+        displayData(mainObj);
     });
+    backBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+        hideDataSection();
+    })
 });
 
 
@@ -162,8 +167,34 @@ function removeMessage(id) {
 }
 
 function displayData(data) {
-    console.log(data);
-    document.querySelector
-    const box = document.querySelector('.form-fields-section');
-    box.classList.toggle('active');
+    let countryCode = '';
+    data.forEach(item => {
+        const key = Object.keys(item)[0];
+        if (key === 'country-code') {
+            countryCode = item[key];
+        }
+    });
+    data.forEach(item => {
+        const key = Object.keys(item)[0];
+        if (key === 'country-code' || key === 'terms') return;
+        if (key === 'phone-number') {
+            document.querySelector('#view-country-code').textContent = countryCode;
+        }
+        const element = document.querySelector(`#view-${key}`);
+        if (element) {
+            element.textContent = item[key];
+        }
+    });
+    document.querySelector('.form-fields-section').style.display = 'none';
+    document.querySelector('.display-data-section').style.display = 'block';
+}
+
+function hideDataSection() {
+    const allPaceholder = document.querySelectorAll('.data-view');
+    allPaceholder.forEach( (el) => {
+        el.textContent = '';
+    });
+    document.querySelector('.form-fields-section').style.display = 'block';
+    document.querySelector('.display-data-section').style.display = 'none';
+    document.getElementById('request-form').reset();
 }
